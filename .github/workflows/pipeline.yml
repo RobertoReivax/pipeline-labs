@@ -1,34 +1,16 @@
-name: "Estrutura de Diretórios e Arquivos"
+name: "Testantado CICD"
 
 on:
-  push: 
-    branches: [main]
-    workflow_dispatch: 
-
-env:
-  NODE_VERSION: "18"   
+  push:
+    branches:
+      - Dev
+  pull_request:
+    branches:
+      - Dev
 
 jobs:
-  demonstrando-estrutura:
+  test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout do código
-        uses: actions/checkout@v4.2.2
-
-      - name: Mostrar estrutura .github/workflows
-        run: |
-          echo " == Estrutura de Diretórios e Arquivos == " 
-          ls -la .github/workflows
-          echo ""
-          echo " Total de workflows: $(ls -1 .github/workflows | wc -l)"
-
-      - name: Elementos obrigatórios do workflow
-        run:  |
-          echo " == Elementos obrigatórios do workflow == "
-          echo "Nome do workflow: ${{ github.workflow }}"
-          echo "Nome da env: ${{ env.NODE_VERSION }}"
-          echo "Evento que disparou o workflow: ${{ github.event_name }}"
-          echo "Branch de referência: ${{ github.ref }}"
-          echo "Repositório: ${{ github.repository }}"
-          echo "SHA do commit: ${{ github.sha }}"
+      - name: Checkout repository
+        uses: actions/checkout@v4
